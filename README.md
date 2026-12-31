@@ -1,6 +1,6 @@
 # README.md — Symulator Reaktora RBMK-1000 (Blok 4)
 
-Interaktywny symulator reaktora RBMK-1000 (blok 4 elektrowni w Czarnobylu) w czystym HTML5, CSS3 i Vanilla JavaScript (ES6 Modules), bez zewnętrznych frameworków i bibliotek. Zrealizowany i zweryfikowany etap: **Tydzień 4 – scenariusz „26 kwietnia 1986”, wybór trybu i wykresy historyczne**. Użytkownik potwierdził działanie całego projektu, a ewaluacja Chrome potwierdziła układ, branding i osobny wykres historyczny.
+Interaktywny symulator reaktora RBMK-1000 (blok 4 elektrowni w Czarnobylu) w czystym HTML5, CSS3 i Vanilla JavaScript (ES6 Modules), bez zewnętrznych frameworków i bibliotek. Zrealizowany i zweryfikowany etap: **Tydzień 4 – scenariusz „26 kwietnia 1986”, wybór trybu i wykresy historyczne**. Potwierdzono działanie całego projektu, a ewaluacja Chrome potwierdziła układ i osobny wykres historyczny.
 
 **Autor projektu:** Piotr Polak ([piotrpolak85.github.io](https://piotrpolak85.github.io)). 
 
@@ -8,7 +8,7 @@ Interaktywny symulator reaktora RBMK-1000 (blok 4 elektrowni w Czarnobylu) w czy
 
 ![Pulpit symulatora RBMK-1000](test_screenshot/week4_evaluation.png)
 
-Zrzut przedstawia zweryfikowany pulpit BŚU-4 z telemetrią, schematem rdzenia i obiegu, wykresem historycznym oraz brandingiem autora.
+Zrzut przedstawia zweryfikowany pulpit BŚU-4 z telemetrią, schematem rdzenia i obiegu, wykresem historycznym.
 
 ---
 
