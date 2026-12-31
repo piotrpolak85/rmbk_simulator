@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symulator RBMK-1000 | Blok 4 — Pulpit BŚU-4</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/controls.css">
+</head>
+<body>
+    <div id="app" class="console-frame">
+        <header class="console-header">
+            <div class="header-title">
+                <span class="unit-badge">BLOK 4</span>
+                <h1>RBMK-1000 // PULPIT STEROWNICZY BŚU-4</h1>
+            </div>
+            <a class="author-brand" href="https://piotrpolak85.github.io" target="_blank" rel="noopener noreferrer" aria-label="Autor projektu: Piotr Polak">
+                <img src="assets/branding/pp_f_t_white.png" alt="Piotr Polak">
+                <span>Autor: Piotr Polak</span>
+            </a>
+            <div class="header-status">
+                <label class="mode-control" for="game-mode">Tryb:
+                    <select id="game-mode">
+                        <option value="free">Swobodny</option>
+                        <option value="chernobyl">26.04.1986</option>
+                    </select>
+                </label>
+                <div id="scenario-banner"><span id="scenario-label">Tryb: Swobodny</span> | Czas: <span id="sim-time">00:00</span></div>
+                <button type="button" id="btn-audio" class="btn-audio" title="Włącz/wycisz dźwięk (klawisz M)">DŹWIĘK: WŁ.</button>
+                <div id="reactor-state" class="state-lamp lamp-normal">STAN: NOMINALNY</div>
+            </div>
+        </header>
+
+        <main class="control-room">
+            <!-- Lewy panel: Wizualizacja Canvas -->
+            <section class="panel viewport">
+                <div class="panel-heading">
+                    <h2>PRZEKRÓJ RDZENIA I OBIEG CHŁODZENIA</h2>
+                    <span class="panel-tag">BŚU-4 / SCHEMAT BLOKOWY</span>
+                </div>
+                <canvas id="reactor-canvas" width="800" height="540" title="Kliknij pręt (1–7) lub pompę MCP na schemacie, aby ją wybrać"></canvas>
+                <div class="history-chart-panel">
+                    <canvas id="history-canvas" width="772" height="118" aria-label="Wykres historyczny mocy i reaktywności"></canvas>
+                </div>
+                <div class="canvas-legend">
+                    <span><i class="swatch swatch-cold"></i> PALIWO CHŁODNE</span>
+                    <span><i class="swatch swatch-hot"></i> PALIWO ROZGRZANE</span>
+                    <span><i class="swatch swatch-graphite"></i> WYPIERACZ GRAFITOWY</span>
+                    <span><i class="swatch swatch-water"></i> WODA / SZCZELINA</span>
+                </div>
+            </section>
+
+            <!-- Prawy panel: Telemetria -->
+            <section class="panel telemetry-panel">
+                <div class="panel-heading">
+                    <h2>TELEMETRIA</h2>
+                    <span class="panel-tag">ODCZYTY BŚU-4</span>
+                </div>
+                <div class="metrics">
+                    <div class="metric metric-wide">
+                        <div class="metric-label">MOC CIEPLNA</div>
+                        <div class="metric-value"><strong id="val-power">1600</strong> <span class="unit">MW</span></div>
+                        <div class="metric-bar"><span id="bar-power" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">REAKTYWNOŚĆ NETTO</div>
+                        <div class="metric-value"><strong id="val-reactivity">+0.00</strong> <span class="unit">β</span></div>
+                        <div class="metric-bar"><span id="bar-reactivity" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">ZATRUCIE Xe-135</div>
+                        <div class="metric-value"><strong id="val-xenon">66.1</strong> <span class="unit">%</span></div>
+                        <div class="metric-bar"><span id="bar-xenon" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">PRZESTRZEŃ PAROWA</div>
+                        <div class="metric-value"><strong id="val-void">0.0</strong> <span class="unit">%</span></div>
+                        <div class="metric-bar"><span id="bar-void" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">TEMPERATURA PALIWA</div>
+                        <div class="metric-value"><strong id="val-fuel-temp">725</strong> <span class="unit">°C</span></div>
+                        <div class="metric-bar"><span id="bar-fuel-temp" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">TEMPERATURA CHŁODZIWA</div>
+                        <div class="metric-value"><strong id="val-coolant-temp">280</strong> <span class="unit">°C</span></div>
+                        <div class="metric-bar"><span id="bar-coolant-temp" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">PRZEPŁYW WODY</div>
+                        <div class="metric-value"><strong id="val-flow">45000</strong> <span class="unit">m³/h</span></div>
+                        <div class="metric-bar"><span id="bar-flow" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">CIŚNIENIE PARY</div>
+                        <div class="metric-value"><strong id="val-pressure">6.95</strong> <span class="unit">MPa</span></div>
+                        <div class="metric-bar"><span id="bar-pressure" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">WYSUNIĘCIE PRĘTÓW</div>
+                        <div class="metric-value"><strong id="val-withdrawal">50</strong> <span class="unit">%</span></div>
+                        <div class="metric-bar"><span id="bar-withdrawal" class="metric-bar-fill bar-normal"></span></div>
+                    </div>
+                </div>
+
+                <div class="alarm-strip">
+                    <span id="lamp-critical" class="signal-lamp lamp-normal">KRYTYCZNOŚĆ</span>
+                    <span id="lamp-boiling" class="signal-lamp lamp-normal">WRZENIE</span>
+                    <span id="lamp-overheat" class="signal-lamp lamp-normal">PRZEGRZANIE</span>
+                    <span id="lamp-az5" class="signal-lamp lamp-normal">AZ-5</span>
+                    <span id="lamp-cavitation" class="signal-lamp lamp-normal" title="Kawitacja pomp obiegowych MCP">KAWITACJA MCP</span>
+                    <span id="lamp-rupture" class="signal-lamp lamp-normal" title="Rozerwanie kanałów paliwowych lub zagrożenie rozerwaniem">ROZERWANIE KAN.</span>
+                    <span id="lamp-explosion" class="signal-lamp lamp-normal" title="Zagrożenie lub wystąpienie eksplozji parowej">EKSPLOZJA PAROWA</span>
+                    <span id="lamp-feedwater" class="signal-lamp lamp-normal" title="Niski poziom wody w separatorach (woda zasilająca)">WODA ZASIL.</span>
+                </div>
+
+                <h2>POŁOŻENIE GRUP PRĘTÓW (WSUNIĘCIE % – KLIKNIJ, ABY WYBRAĆ)</h2>
+                <div id="rod-groups" class="rod-group-strip">
+                    <button type="button" class="rod-group" id="rod-group-btn-0" data-group-index="0" aria-pressed="true" title="Wybierz grupę G1 (klawisz 1)"><span class="rod-group-id">G1</span><span class="hardware-bar"><span id="rod-bar-0" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-0" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-1" data-group-index="1" aria-pressed="false" title="Wybierz grupę G2 (klawisz 2)"><span class="rod-group-id">G2</span><span class="hardware-bar"><span id="rod-bar-1" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-1" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-2" data-group-index="2" aria-pressed="false" title="Wybierz grupę G3 (klawisz 3)"><span class="rod-group-id">G3</span><span class="hardware-bar"><span id="rod-bar-2" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-2" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-3" data-group-index="3" aria-pressed="false" title="Wybierz grupę G4 (klawisz 4)"><span class="rod-group-id">G4</span><span class="hardware-bar"><span id="rod-bar-3" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-3" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-4" data-group-index="4" aria-pressed="false" title="Wybierz grupę G5 (klawisz 5)"><span class="rod-group-id">G5</span><span class="hardware-bar"><span id="rod-bar-4" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-4" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-5" data-group-index="5" aria-pressed="false" title="Wybierz grupę G6 (klawisz 6)"><span class="rod-group-id">G6</span><span class="hardware-bar"><span id="rod-bar-5" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-5" class="rod-group-val">50</span></button>
+                    <button type="button" class="rod-group" id="rod-group-btn-6" data-group-index="6" aria-pressed="false" title="Wybierz grupę G7 (klawisz 7)"><span class="rod-group-id">G7</span><span class="hardware-bar"><span id="rod-bar-6" class="hardware-bar-fill bar-normal"></span></span><span id="rod-val-6" class="rod-group-val">50</span></button>
+                </div>
+
+                <h2>POMPY GŁÓWNE OBIEGOWE (MCP 1–8 – KLIKNIJ, ABY WYBRAĆ)</h2>
+                <div id="mcp-strip" class="mcp-strip">
+                    <button type="button" class="mcp-unit" id="mcp-btn-0" data-pump-index="0" aria-pressed="true" title="Wybierz pompę MCP 1"><span class="mcp-id">1</span><span class="hardware-bar"><span id="mcp-bar-0" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-1" data-pump-index="1" aria-pressed="false" title="Wybierz pompę MCP 2"><span class="mcp-id">2</span><span class="hardware-bar"><span id="mcp-bar-1" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-2" data-pump-index="2" aria-pressed="false" title="Wybierz pompę MCP 3"><span class="mcp-id">3</span><span class="hardware-bar"><span id="mcp-bar-2" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-3" data-pump-index="3" aria-pressed="false" title="Wybierz pompę MCP 4"><span class="mcp-id">4</span><span class="hardware-bar"><span id="mcp-bar-3" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-4" data-pump-index="4" aria-pressed="false" title="Wybierz pompę MCP 5"><span class="mcp-id">5</span><span class="hardware-bar"><span id="mcp-bar-4" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-5" data-pump-index="5" aria-pressed="false" title="Wybierz pompę MCP 6"><span class="mcp-id">6</span><span class="hardware-bar"><span id="mcp-bar-5" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-6" data-pump-index="6" aria-pressed="false" title="Wybierz pompę MCP 7"><span class="mcp-id">7</span><span class="hardware-bar"><span id="mcp-bar-6" class="hardware-bar-fill bar-normal"></span></span></button>
+                    <button type="button" class="mcp-unit" id="mcp-btn-7" data-pump-index="7" aria-pressed="false" title="Wybierz pompę MCP 8"><span class="mcp-id">8</span><span class="hardware-bar"><span id="mcp-bar-7" class="hardware-bar-fill bar-normal"></span></span></button>
+                </div>
+            </section>
+
+            <!-- Prawy panel dolny: Sterowanie -->
+            <section class="panel controls-panel">
+                <div class="panel-heading">
+                    <h2>STEROWANIE</h2>
+                    <span class="panel-tag">PULPIT BŚU-4</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="input-rods">WYSUNIĘCIE WSZYSTKICH GRUP PRĘTÓW <span class="readout"><span id="lbl-rods">50</span>%</span></label>
+                    <input type="range" id="input-rods" min="0" max="100" value="50">
+                    <div class="scale"><span>0% WSUNIĘTE</span><span>100% WYCIĄGNIĘTE</span></div>
+                </div>
+
+                <div class="control-group group-control">
+                    <label for="input-group-rods">GRUPA <span id="lbl-group-id">G1</span> – ZADANE WYSUNIĘCIE <span class="readout"><span id="lbl-group-rods">50</span>%</span></label>
+                    <input type="range" id="input-group-rods" min="0" max="100" value="50">
+                    <div class="scale"><span>0% WSUNIĘTE</span><span>100% WYCIĄGNIĘTE</span></div>
+                    <div class="sub-readout">Faktyczne wysunięcie grupy: <strong id="lbl-group-actual">50</strong>%</div>
+                    <div class="info-note">Kliknij G1–G7 na szynie, pręt na schemacie lub naciśnij klawisze 1–7.</div>
+                </div>
+
+                <div class="control-group">
+                    <label for="input-pumps">MOC WSZYSTKICH POMP OBIEGOWYCH (MCP) <span class="readout"><span id="lbl-pumps">100</span>%</span></label>
+                    <input type="range" id="input-pumps" min="0" max="100" value="100">
+                    <div class="scale"><span>0% CYRKULACJA NATURALNA</span><span>100% 45 000 m³/h</span></div>
+                </div>
+
+                <div class="control-group pump-control">
+                    <label for="input-pump-selected">POMPA MCP <span id="lbl-pump-id">1</span> – ZADANA MOC <span class="readout"><span id="lbl-pump-power">100</span>%</span></label>
+                    <input type="range" id="input-pump-selected" min="0" max="100" value="100">
+                    <div class="scale"><span>0% STOP</span><span>100% PEŁNA MOC</span></div>
+                    <div class="button-row">
+                        <button type="button" id="btn-pump-toggle" class="btn-secondary">STOP / START MCP</button>
+                        <button type="button" id="btn-pump-reset" class="btn-secondary">RESET ZABEZPIECZENIA</button>
+                    </div>
+                    <div class="sub-readout" id="lbl-pump-status">PRACA (100% mocy)</div>
+                    <div class="sub-readout">Zapas przed kawitacją: <strong id="lbl-npsh">18</strong> °C</div>
+                    <div class="info-note">Kliknij 1–8 na szynie MCP lub wirnik pompy na schemacie.</div>
+                </div>
+
+                <div class="control-group feedwater-control">
+                    <label for="input-feedwater">ZAWÓR WODY ZASILAJĄCEJ <span class="readout"><span id="lbl-feedwater">50</span>%</span></label>
+                    <input type="range" id="input-feedwater" min="0" max="100" value="50">
+                    <div class="scale"><span>0% ZAMKNIĘTY</span><span>100% OTWARTY</span></div>
+                    <div class="sub-readout">Poziom wody w separatorach: <strong id="lbl-sep-level">50</strong>%</div>
+                </div>
+
+                <div class="az5-container">
+                    <div id="az5-guard" class="az5-guard">
+                        <button type="button" id="btn-az5-flap" class="az5-flap-bar" aria-expanded="false" aria-controls="btn-az5">
+                            KLAPKA ZABEZPIECZAJĄCA: ZAMKNIĘTA
+                        </button>
+                        <div class="az5-stage">
+                            <button type="button" id="btn-az5" class="btn-az5" disabled>AZ-5 (AWARYJNE WYŁĄCZENIE)</button>
+                            <div id="az5-flap-cover" class="az5-flap-cover" aria-hidden="true">
+                                <span class="az5-flap-title">AZ-5</span>
+                                <span class="az5-flap-sub">KLAPKA ZABEZPIECZAJĄCA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="az5-hint" class="az5-hint">Otwórz klapkę zabezpieczającą (kliknij lub naciśnij A), aby odblokować AZ-5.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Lokalne i tymczasowe pliki edytora oraz systemu
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logi i katalogi narzędzi Node.js
+npm-debug.log*
+node_modules/
+
+# Tymczasowe zrzuty i katalogi serwera
+*.tmp
+*.temp

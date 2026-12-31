@@ -1,0 +1,433 @@
+/* Pulpit sterowniczy BŚU-4: suwaki, szyny grup prętów, pompy MCP, zawory i AZ-5 z klapką */
+
+.controls-panel {
+    border-top-color: var(--accent-amber);
+}
+
+.control-group {
+    background: var(--panel-inset);
+    border: 1px solid #2b343d;
+    border-radius: 3px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.control-group.group-control {
+    border-left: 3px solid var(--accent-amber);
+}
+
+.control-group.pump-control {
+    border-left: 3px solid var(--accent-blue);
+}
+
+.control-group.feedwater-control {
+    border-left: 3px solid #3d8bc4;
+}
+
+.control-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-main);
+    letter-spacing: 0.03em;
+    margin-bottom: 9px;
+}
+
+.readout {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--accent-amber);
+    white-space: nowrap;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(180deg, #0a0d10, #1d252d);
+    border: 1px solid #3c4853;
+    border-radius: 2px;
+    cursor: pointer;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 24px;
+    background: linear-gradient(180deg, #e8c16a, #a87b23);
+    border: 2px solid #221a09;
+    border-radius: 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 24px;
+    background: linear-gradient(180deg, #e8c16a, #a87b23);
+    border: 2px solid #221a09;
+    border-radius: 2px;
+}
+
+input[type="range"]:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+input[type="range"]:focus-visible {
+    border-color: var(--accent-amber);
+}
+
+.scale {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 0.62rem;
+    color: var(--text-muted);
+}
+
+.sub-readout {
+    margin-top: 7px;
+    font-size: 0.7rem;
+    color: #b8c7d4;
+}
+
+.sub-readout strong {
+    color: var(--accent-amber);
+}
+
+.info-note {
+    margin-top: 4px;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.button-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.btn-secondary {
+    flex: 1;
+    background: linear-gradient(180deg, #2a343e, #1b232b);
+    color: #d5e2ee;
+    font-family: inherit;
+    font-size: 0.64rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 8px 6px;
+    border: 1px solid #4d5d6b;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s, transform 0.06s;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent-amber);
+    color: #ffe2a8;
+}
+
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Szyny wskaźników grup prętów i pomp MCP (klikalne przyciski wyboru) */
+.rod-group-strip,
+.mcp-strip {
+    display: grid;
+    gap: 7px;
+    background: var(--panel-inset);
+    border: 1px solid #2b343d;
+    padding: 10px;
+}
+
+.rod-group-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.rod-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 5px 3px;
+    background: #141a20;
+    border: 1px solid #28323b;
+    border-radius: 3px;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+.rod-group:hover,
+.mcp-unit:hover {
+    border-color: var(--border-light);
+}
+
+.rod-group:focus-visible,
+.mcp-unit:focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 1px;
+}
+
+.rod-group.is-selected {
+    border-color: var(--accent-amber);
+    background: #262114;
+    box-shadow: 0 0 8px rgba(216, 169, 58, 0.25);
+}
+
+.rod-group-id,
+.mcp-id {
+    font-size: 0.68rem;
+    font-weight: bold;
+    color: var(--accent-amber);
+}
+
+.rod-group-val {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+}
+
+.hardware-bar {
+    width: 100%;
+    height: 38px;
+    background: #0c1116;
+    border: 1px solid #37424c;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.hardware-bar-fill {
+    width: 0;
+}
+
+.rod-group .hardware-bar-fill {
+    background-color: var(--bar-warn);
+}
+
+.rod-group .hardware-bar-fill.bar-warn,
+.rod-group .hardware-bar-fill.bar-danger {
+    background-color: var(--bar-danger);
+}
+
+.mcp-strip {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.mcp-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    padding: 5px 3px;
+    background: #141a20;
+    border: 1px solid #28323b;
+    border-radius: 3px;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.12s, box-shadow 0.12s, background 0.12s, opacity 0.12s;
+}
+
+.mcp-unit.is-selected {
+    border-color: var(--accent-amber);
+    background: #262114;
+    box-shadow: 0 0 8px rgba(216, 169, 58, 0.25);
+}
+
+.mcp-unit.is-cavitating {
+    border-color: var(--bar-warn);
+    box-shadow: 0 0 8px rgba(232, 168, 56, 0.4);
+}
+
+.mcp-unit.is-tripped {
+    border-color: var(--accent-red);
+    background: #241414;
+}
+
+.mcp-unit.is-tripped .mcp-id {
+    color: #ff8b85;
+}
+
+.mcp-unit .hardware-bar {
+    height: 26px;
+}
+
+.mcp-unit .hardware-bar-fill {
+    background-color: var(--accent-blue);
+}
+
+.mcp-unit .hardware-bar-fill.bar-warn {
+    background-color: var(--bar-warn);
+}
+
+.mcp-unit .hardware-bar-fill.bar-danger {
+    background-color: var(--bar-danger);
+}
+
+/* Przycisk awaryjny AZ-5 z klapką zabezpieczającą */
+.az5-container {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.az5-guard {
+    background: #1b1515;
+    border: 1px solid #6b2e2b;
+    border-radius: 4px;
+    padding: 8px;
+}
+
+.az5-flap-bar {
+    width: 100%;
+    font-family: inherit;
+    font-size: 0.65rem;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    color: #ffd47a;
+    background:
+        linear-gradient(90deg, rgba(216, 169, 58, 0.22), rgba(216, 169, 58, 0.05) 30%, rgba(216, 169, 58, 0.05) 70%, rgba(216, 169, 58, 0.22)),
+        #241f14;
+    border: 1px solid #8a6820;
+    border-radius: 3px;
+    padding: 7px 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.az5-flap-bar:hover {
+    border-color: #e8c16a;
+    background-color: #2f2716;
+}
+
+.az5-flap-bar[aria-expanded="true"] {
+    color: #9fb3c4;
+    border-color: #586571;
+    background: #1c232b;
+}
+
+.az5-stage {
+    position: relative;
+    margin-top: 8px;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.btn-az5 {
+    display: block;
+    background: linear-gradient(180deg, #e04541, #a6211e);
+    color: #fff;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    padding: 15px 18px;
+    border: 3px solid #ff7b72;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 3px 0 #5e1412, 0 0 12px rgba(218, 54, 51, 0.25);
+    transition: transform 0.08s, box-shadow 0.08s, filter 0.15s;
+}
+
+.btn-az5:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 3px 0 #5e1412, 0 0 18px rgba(255, 90, 80, 0.5);
+}
+
+.btn-az5:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #5e1412;
+}
+
+.btn-az5:disabled {
+    background: #5b2b2a;
+    border-color: #8c4a47;
+    color: #e3b8b5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Metalowa klapka nakładana na przycisk; po otwarciu obraca się do góry na zawiasie */
+.az5-flap-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    background:
+        repeating-linear-gradient(-45deg, rgba(216, 169, 58, 0.16) 0 8px, transparent 8px 16px),
+        linear-gradient(180deg, #3a4149, #252b32);
+    border: 2px solid #7b8894;
+    border-radius: 4px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.65);
+    cursor: pointer;
+    transform-origin: top center;
+    transition: transform 0.34s ease-in, opacity 0.3s ease;
+    user-select: none;
+}
+
+.az5-flap-cover::before,
+.az5-flap-cover::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #c8d2da, #5a646e);
+    box-shadow: 0 30px 0 #8b96a0;
+}
+
+.az5-flap-cover::before { left: 10px; }
+.az5-flap-cover::after { right: 10px; }
+
+.az5-flap-title {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #ff7b72;
+    letter-spacing: 0.14em;
+    text-shadow: 0 1px 2px #000;
+}
+
+.az5-flap-sub {
+    font-size: 0.6rem;
+    font-weight: bold;
+    color: #d8c48f;
+    letter-spacing: 0.08em;
+}
+
+.az5-guard.is-open .az5-flap-cover {
+    transform: perspective(650px) rotateX(-108deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.az5-guard.is-open {
+    border-color: #a13c38;
+    box-shadow: 0 0 10px rgba(218, 54, 51, 0.18);
+}
+
+.az5-hint {
+    margin-top: 8px;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
